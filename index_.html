@@ -1,0 +1,134 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>DiMorais - Vila Velha - ES</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link type="text/css" href="style_dimorais.css" rel="stylesheet" />
+</head>
+
+<body>
+
+<?php
+    if(isset($_POST['nome'])){
+        $nome = $_POST['nome'];
+        $email = $_POST['email'];
+        $msg = $_POST['msg'];
+        
+		$headers = 'From:'.$email.'';
+        $string = $nome.' enviou a mensagem... 
+        
+        '.$msg.'
+        
+        ';
+        
+		?><div id="mail" class="meio">
+			<div class="portfolio">
+		<?php
+        if(@mail('henriquecorrea@gmail.com','Atendimento HenriqueCorrêa.com',$string,$headers)){?>
+            <a href="javascript:fechaaqui()">Enviado com sucesso!</a><?php
+        }else{
+            ?><a href="javascript:fechaaqui()">Erro ao enviar! Confira as informações e tente novamente!</a><?php
+        }?>
+			</div>
+		</div><?php
+    }
+    ?>    
+
+
+    <div id="content">
+        <div class="top_left"></div><div class="top_center"></div><div class="top_rigth"></div>
+        <div style="clear:both;"/>
+        <div class="middle">
+        	<div class="header">
+            	<img src="images/topo_dimorais.png" align="left" />
+                <img src="images/logo2.png" style="margin-left:25px; margin-top:10px;" />
+                <div class="social">
+                    <img src="google_64x64.png" />
+                    <img src="orkut_64x64.png" />
+                    <img src="twitter_64x64.png" />
+                    <img src="yahoo_64x64.png" />
+				</div>
+            </div>
+			<div style="clear:both"/>
+			<div class="interno">
+              	<div id="destaque">
+                	<div class="t_left"></div>
+                    <div class="t_center"></div>
+                    <div class="t_right"></div>
+                    <div class="m_left"></div>
+                    <div class="m_center">
+                      <object width="320" height="215"><param name="movie" value="http://www.youtube.com/v/lndxh-092x4&hl=pt_BR&fs=1&"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="http://www.youtube.com/v/lndxh-092x4&hl=pt_BR&fs=1&" type="application/x-shockwave-flash" allowscriptaccess="always" allowfullscreen="true" width="320" height="215"></embed></object>
+                    </div>  
+                    <div class="m_right"></div>
+                    <div class="b_left"></div>
+                    <div class="b_center"></div>
+                    <div class="b_right"></div>
+                </div>
+                <img src="images/em_construcao.png" style="margin-left:10px;" /> 
+            </div>    
+            <div id="direita">
+				<h3>O que ser&aacute; de n&oacute;s</h3>
+                <p>Todo dia eu acordo / Todo dia eu penso<br />
+O que ser&atilde; de mim / Nesses novos dias<br />
+Nesses dias malucos / O que ser&aacute; de n&oacute;s<br />
+Nesse mundo absurdo / O que ser&aacute; de mim<br />
+O que seria de tudo / Se n&atilde;o fosse o futuro<br />
+Pra salvar o que resta / Replantar as florestas<br />
+Ir cuidar da sa&uacute;de / Tentar nova vida<br />
+Ser feliz enfim / Tudo aquilo que a gente quer da vida<br />
+<br />
+Nada acontece se a gente n&atilde;o vai a luta<br />
+<br />
+Quem sabe um dia tudo vai ser diferente<br />
+Nossa terra, nossa história e nossa gente<br />
+Nossos sonhos realizando outras vidas<br />
+No passado, no futuro e no presente<br />
+Mas como posso sonhar com o futuro<br />
+Se tocando toda noite mesmo assim vivo duro<br />
+E tentando fugir dessa realidade<br />
+S&oacute; me resta encarar a verdade<br />
+<br />
+Nada acontece se a gente n&atilde;o vai a luta<br />
+</p>
+            	<h3>Entre em contato:</h3>
+                <script type="text/javascript">
+					function valida_email(ee){
+						if(!(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(ee))) {
+							return false;
+						}
+					}
+
+					function send(){
+						if(document.formulario.nome.value == ''){
+							alert('Favor preencher o nome');
+							document.formulario.nome.focus();
+						}else if(document.formulario.email.value == ''){
+							alert('Favor preencher o e-mail');
+							document.formulario.email.focus();
+						}else if(valida_email(document.formulario.email.value)==false){
+							alert('E-mail inválido');
+							document.formulario.email.focus();
+						}else if(document.formulario.msg.value == ''){
+							alert('Favor preencher a mensagem');
+							document.formulario.msg.focus();
+						}else{
+							document.formulario.method = "post";
+							document.formulario.action = 'index.php';
+							document.formulario.submit();
+						}
+					}
+				</script>
+                <form name="formulario" action="send()">
+                    <p><label for="nome">Nome: </label><br /><input type="text" name="nome" size="50" /></p>
+                    <p><label for="email">E-mail: </label><br /><input type="text" name="email" size="50" /></p>
+                    <p><label for="msg">Mensagem: </label><br /><textarea name="msg" cols="40" rows="5"></textarea></p>
+                    <p><button name="botao" value="Enviar" type="submit">Enviar</button></p>
+                </form>
+            </div>
+            
+		</div>
+      <div style="clear:both;"/>
+        <div class="bottom_left"></div><div class="bottom_center">Developed by <a href="http://henriquecorrea.com">Henrique Corrêa</a></div><div class="bottom_rigth"></div>
+        <div id="foto_fundo">        </div>
+    </div>
+</body>
+</html>
